@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MadeByIslom Science Lab</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-mark">MBI</span>
+      <span class="logo-text">MadeByIslom Lab</span>
+    </div>
+    <nav class="header-nav">
+      <a href="pages/history.html" class="nav-link">History</a>
+      <a href="pages/experiment.html" class="nav-link">Experiment Mode</a>
+      <button id="themeToggle" class="btn-ghost" aria-label="Toggle theme">🌗</button>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <section class="hero-content">
+      <h1>Interactive Science Lab in Your Browser.</h1>
+      <p class="hero-subtitle">
+        Explore physics, math, and chemistry with guided calculators, clear explanations,
+        and experiment-like scenarios &mdash; no login, no ads.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/physics.html" class="btn-primary">Enter the Lab</a>
+        <button class="btn-secondary" onclick="scrollToSubjects()">Browse Subjects</button>
+      </div>
+    </section>
+
+    <section class="hero-visual">
+      <div class="orb orb-physics">Physics</div>
+      <div class="orb orb-math">Math</div>
+      <div class="orb orb-chem">Chem</div>
+    </section>
+  </main>
+
+  <section id="subjects" class="subjects-grid">
+    <article class="subject-card">
+      <h2>Physics Lab</h2>
+      <p>Kinematics, forces, energy, circuits, and more.</p>
+      <a href="pages/physics.html" class="btn-primary btn-small">Open</a>
+    </article>
+    <article class="subject-card">
+      <h2>Math Lab</h2>
+      <p>Equations, functions, algebra steps, and graphs.</p>
+      <a href="pages/math.html" class="btn-primary btn-small">Open</a>
+    </article>
+    <article class="subject-card">
+      <h2>Chemistry Lab</h2>
+      <p>Molarity, stoichiometry, dilutions, and reactions.</p>
+      <a href="pages/chemistry.html" class="btn-primary btn-small">Open</a>
+    </article>
+  </section>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

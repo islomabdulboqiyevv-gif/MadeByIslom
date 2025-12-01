@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MadeByIslom Physics Lab</title>
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-mark">MBI</span>
+      <span class="logo-text">Physics Lab</span>
+    </div>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link">Home</a>
+      <nav class="subject-tabs" aria-label="Subject switcher">
+        <a href="physics.html" class="subject-tab is-active" data-subject="physics">Physics</a>
+        <a href="math.html" class="subject-tab" data-subject="math">Math</a>
+        <a href="chemistry.html" class="subject-tab" data-subject="chemistry">Chemistry</a>
+      </nav>
+      <button id="themeToggle" class="btn-ghost" aria-label="Toggle theme">🌗</button>
+    </nav>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Physics Calculators</h2>
+      <button class="sidebar-item is-active" data-calculator="projectile">
+        Projectile Motion
+      </button>
+      <!-- more calculators can be added here -->
+    </aside>
+
+    <main class="workspace">
+      <section class="workspace-header">
+        <h1>Projectile Motion</h1>
+        <p>Compute the horizontal range, time of flight, and maximum height for a projectile.</p>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="card input-card">
+          <header class="card-header">
+            <h2>Inputs</h2>
+          </header>
+          <form id="projectileForm" class="card-body">
+            <div class="field">
+              <label for="v0">Initial speed</label>
+              <div class="field-inline">
+                <input type="number" id="v0" name="v0" step="0.01" required />
+                <span class="unit-label">m/s</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="angle">Launch angle</label>
+              <div class="field-inline">
+                <input type="number" id="angle" name="angle" step="0.1" required />
+                <span class="unit-label">degrees</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="g">Gravity (optional)</label>
+              <div class="field-inline">
+                <input type="number" id="g" name="g" step="0.01" placeholder="9.81" />
+                <span class="unit-label">m/s²</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="projectileExample" class="btn-ghost btn-small">Use example</button>
+              <button type="submit" class="btn-primary">Calculate</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card result-card" id="projectileResultCard">
+          <header class="card-header">
+            <h2>Result</h2>
+            <span class="chip chip-physics">Physics</span>
+          </header>
+          <div class="card-body">
+            <p class="result-label">Horizontal Range</p>
+            <p class="result-value" id="projectileResultValue">-- m</p>
+            <div class="result-secondary">
+              <span>Time of flight: <strong id="projectileTime">-- s</strong></span>
+              <span>Max height: <strong id="projectileHeight">-- m</strong></span>
+            </div>
+          </div>
+          <footer class="card-footer">
+            <p class="result-note">Values update instantly when you calculate.</p>
+          </footer>
+        </article>
+      </section>
+
+      <section class="workspace-bottom">
+        <article class="card steps-card">
+          <header class="card-header">
+            <h2>Step-by-step explanation</h2>
+          </header>
+          <ol id="projectileSteps" class="card-body steps-list">
+            <li>Fill in the inputs and press Calculate to see the steps.</li>
+          </ol>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/physics.js"></script>
+</body>
+</html>
+
+
