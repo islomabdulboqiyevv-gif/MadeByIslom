@@ -3,61 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MadeByIslom Science Lab</title>
+  <title>Smart School Presentation Generator</title>
   <link rel="stylesheet" href="assets/css/base.css" />
+  <!-- Optional layout file if you add more pages later -->
   <link rel="stylesheet" href="assets/css/layout.css" />
 </head>
 <body>
   <header class="app-header">
     <div class="logo">
       <span class="logo-mark">MBI</span>
-      <span class="logo-text">MadeByIslom Lab</span>
+      <span class="logo-text">Smart School Presenter</span>
     </div>
     <nav class="header-nav">
-      <a href="pages/history.html" class="nav-link">History</a>
-      <a href="pages/experiment.html" class="nav-link">Experiment Mode</a>
+      <span class="nav-tagline">Instant, beautiful classroom-ready slide decks.</span>
       <button id="themeToggle" class="btn-ghost" aria-label="Toggle theme">🌗</button>
     </nav>
   </header>
 
-  <main class="hero">
-    <section class="hero-content">
-      <h1>Interactive Science Lab in Your Browser.</h1>
-      <p class="hero-subtitle">
-        Explore physics, math, and chemistry with guided calculators, clear explanations,
-        and experiment-like scenarios &mdash; no login, no ads.
-      </p>
-      <div class="hero-actions">
-        <a href="pages/physics.html" class="btn-primary">Enter the Lab</a>
-        <button class="btn-secondary" onclick="scrollToSubjects()">Browse Subjects</button>
+  <main class="page-shell page-shell--centered">
+    <section class="generator-panel card">
+      <header class="card-header">
+        <div>
+          <h1 class="page-title">Generate a School Presentation</h1>
+          <p class="page-subtitle">
+            Type any topic and get a structured slide deck with key points and a fun fact for students.
+          </p>
+        </div>
+        <div class="subject-tabs">
+          <button class="subject-tab is-active" type="button">School</button>
+          <button class="subject-tab" type="button">Science</button>
+          <button class="subject-tab" type="button">History</button>
+        </div>
+      </header>
+
+      <div class="generator-form">
+        <div class="field">
+          <label for="topicInput">Presentation topic</label>
+          <div class="field-inline">
+            <input
+              id="topicInput"
+              type="text"
+              placeholder="e.g. Photosynthesis, World War II, Solar System"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="styleSelect">Style</label>
+            <select id="styleSelect" class="select">
+              <option value="simple">Simple &amp; clean</option>
+              <option value="colorful">Colorful &amp; bold</option>
+              <option value="infographic">Infographic-style</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="slideCount">Slides</label>
+            <input id="slideCount" type="number" min="4" max="12" value="7" />
+          </div>
+
+          <div class="field field--grow actions-right">
+            <button id="generateBtn" class="btn-primary btn-lg" type="button">
+              <span class="btn-label">Generate presentation</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-hint">
+          Optionally connect your own AI API key in code to generate fully dynamic content.
+        </div>
       </div>
     </section>
 
-    <section class="hero-visual">
-      <div class="orb orb-physics">Physics</div>
-      <div class="orb orb-math">Math</div>
-      <div class="orb orb-chem">Chem</div>
+    <section class="output-panel">
+      <div class="output-header">
+        <h2>Your presentation preview</h2>
+        <div class="output-actions">
+          <button id="downloadPdfBtn" class="btn-secondary btn-small" type="button">
+            Download as PDF
+          </button>
+          <button id="downloadPptBtn" class="btn-secondary btn-small" type="button">
+            Download as PowerPoint
+          </button>
+        </div>
+      </div>
+
+      <div class="slideshow-shell">
+        <div class="slideshow-viewport">
+          <div id="slidesContainer" class="slideshow-track" aria-live="polite">
+            <!-- Slides will be injected here -->
+          </div>
+          <div class="slideshow-overlay-gradient"></div>
+        </div>
+        <div class="slideshow-controls">
+          <button id="prevSlideBtn" class="btn-ghost btn-small" type="button" aria-label="Previous slide">
+            ◀
+          </button>
+          <button
+            id="playPauseBtn"
+            class="btn-secondary btn-small"
+            type="button"
+            aria-label="Pause slideshow"
+          >
+            Pause
+          </button>
+          <button id="nextSlideBtn" class="btn-ghost btn-small" type="button" aria-label="Next slide">
+            ▶
+          </button>
+          <div id="slideshowDots" class="slideshow-dots" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <aside class="fun-fact card">
+        <div class="card-header">
+          <h3>Random fun fact</h3>
+          <button id="refreshFactBtn" class="btn-ghost btn-small" type="button">New fact</button>
+        </div>
+        <p id="funFactText" class="fun-fact-text">
+          Start by generating a presentation to see a fun fact related to your topic.
+        </p>
+      </aside>
     </section>
   </main>
 
-  <section id="subjects" class="subjects-grid">
-    <article class="subject-card">
-      <h2>Physics Lab</h2>
-      <p>Kinematics, forces, energy, circuits, and more.</p>
-      <a href="pages/physics.html" class="btn-primary btn-small">Open</a>
-    </article>
-    <article class="subject-card">
-      <h2>Math Lab</h2>
-      <p>Equations, functions, algebra steps, and graphs.</p>
-      <a href="pages/math.html" class="btn-primary btn-small">Open</a>
-    </article>
-    <article class="subject-card">
-      <h2>Chemistry Lab</h2>
-      <p>Molarity, stoichiometry, dilutions, and reactions.</p>
-      <a href="pages/chemistry.html" class="btn-primary btn-small">Open</a>
-    </article>
-  </section>
-
+  <!-- Optional PPTX export helper (client-side only) -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
